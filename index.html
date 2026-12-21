@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Live Listening</title>
+    <meta name="description" content="Hear an external microphone live in your headphones. Works offline." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0d0f12" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="LiveListen" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Live Listening</h1>
+        <p id="offline-badge" class="badge" role="status" data-state="pending">Preparing offline…</p>
+      </header>
+
+      <main>
+        <div class="stage">
+          <canvas id="visualizer" class="resting" role="img" aria-label="Incoming sound level"></canvas>
+        </div>
+
+        <p id="status" class="status" role="status">Ready</p>
+
+        <button id="toggle" class="toggle" type="button" data-state="stopped">Start Live Listening</button>
+        <p class="reminder">Use headphones to prevent audio feedback</p>
+
+        <section class="controls" aria-label="Audio settings">
+          <div class="field">
+            <label for="device">Microphone</label>
+            <div class="device-row">
+              <select id="device">
+                <option value="">Default microphone</option>
+              </select>
+              <button id="refresh" class="secondary" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="volume">Headphone volume</label>
+              <output id="volume-value" for="volume">100%</output>
+            </div>
+            <input id="volume" type="range" min="0" max="200" step="1" value="100" autocomplete="off" />
+          </div>
+        </section>
+
+        <details class="install">
+          <summary>Install for offline use</summary>
+          <dl>
+            <dt>iPhone</dt>
+            <dd>
+              In Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. Open the
+              new icon once while online and wait for “Offline Ready”.
+            </dd>
+            <dt>Android and computers</dt>
+            <dd>
+              Open the browser menu and choose <strong>Install App</strong>. Open it once while online
+              and wait for “Offline Ready”.
+            </dd>
+          </dl>
+        </details>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
