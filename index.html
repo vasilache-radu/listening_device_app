@@ -52,20 +52,53 @@
           </div>
         </section>
 
-        <details class="install">
+        <button id="install" class="secondary install-button" type="button">Install app</button>
+        <details id="install-guide" class="install">
           <summary>Install for offline use</summary>
           <dl>
-            <dt>iPhone</dt>
-            <dd>
-              In Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. Open the
-              new icon once while online and wait for “Offline Ready”.
-            </dd>
-            <dt>Android and computers</dt>
-            <dd>
-              Open the browser menu and choose <strong>Install App</strong>. Open it once while online
-              and wait for “Offline Ready”.
-            </dd>
+            <div data-platform="ios">
+              <dt>iPhone and iPad</dt>
+              <dd>
+                In Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.
+              </dd>
+            </div>
+            <div data-platform="android">
+              <dt>Android</dt>
+              <dd>
+                Open the browser menu and choose <strong>Install App</strong>.
+              </dd>
+            </div>
+            <div data-platform="chrome">
+              <dt>Computer: Chrome</dt>
+              <dd>
+                Open the <strong>⋮</strong> menu at the top right, choose
+                <strong>Cast, save, and share</strong>, then <strong>Install page as app</strong>.
+                No such menu? You may be in another browser, such as Dia or Arc. Open this page in
+                Chrome instead.
+              </dd>
+            </div>
+            <div data-platform="edge">
+              <dt>Computer: Edge</dt>
+              <dd>
+                Open the <strong>…</strong> menu, choose <strong>More tools</strong>, then
+                <strong>Apps</strong>, then <strong>Install this site as an app</strong>.
+              </dd>
+            </div>
+            <div data-platform="safari">
+              <dt>Mac: Safari</dt>
+              <dd>
+                In the menu bar at the top of the screen, choose <strong>File</strong>, then
+                <strong>Add to Dock</strong>. Needs macOS Sonoma 14 or later.
+              </dd>
+            </div>
+            <div data-platform="other">
+              <dt>Other computer browsers</dt>
+              <dd>
+                Open this page in Chrome or Edge, then press <strong>Install app</strong> there.
+              </dd>
+            </div>
           </dl>
+          <p>Then open the app once while online and wait for “Offline Ready”.</p>
         </details>
       </main>
     </div>

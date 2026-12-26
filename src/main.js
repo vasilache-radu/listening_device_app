@@ -1,4 +1,5 @@
 import { AudioEngine } from './audioEngine.js';
+import { setUpInstall } from './install.js';
 import { Visualizer } from './visualizer.js';
 
 const $ = (id) => document.getElementById(id);
@@ -161,6 +162,8 @@ if (navigator.mediaDevices?.getUserMedia) {
   toggle.disabled = refreshButton.disabled = deviceSelect.disabled = true;
   setStatus('Microphone access needs a secure (https://) address.', 'error');
 }
+
+setUpInstall({ button: $('install'), guide: $('install-guide') });
 
 // --- Offline support -------------------------------------------------------
 

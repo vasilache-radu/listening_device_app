@@ -206,6 +206,16 @@ input[type='range'] {
   accent-color: var(--accent);
 }
 
+.install-button {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.install-button[hidden] {
+  display: none;
+}
+
 .install {
   margin-top: 1rem;
   border-top: 1px solid var(--line);
@@ -227,7 +237,23 @@ input[type='range'] {
 }
 
 .install dd {
+  margin: 0;
+}
+
+.install [data-platform] {
+  margin-bottom: 0.75rem;
+}
+
+.install .current {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.65rem;
+}
+
+.install p {
   margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
