@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "icons": "node scripts/generate-icons.js"
+    "icons": "node scripts/generate-icons.js",
+    "staging:password": "node staging/set-password.js"
   },
   "devDependencies": {
     "vite": "^8.4.5",

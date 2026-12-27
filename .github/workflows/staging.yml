@@ -1,0 +1,17 @@
+name: Deploy staging
+
+# Only main may deploy to GitHub Pages, so a push to staging asks main to do it.
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  actions: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

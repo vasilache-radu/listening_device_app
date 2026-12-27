@@ -21,13 +21,31 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Pages publishes one site, so every deploy builds both branches from here.
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
+      # A broken or missing staging branch must not block production.
+      - uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          ref: staging
+          path: staging-src
+      - name: Build staging into dist/staging
+        continue-on-error: true
+        working-directory: staging-src
+        env:
+          STAGING: '1'
+        run: |
+          npm ci
+          npm run build
+          cp -r dist ../dist/staging
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -1,10 +1,15 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { stagingGate } from './staging/gate.js';
+
+// Set by the deploy workflow when it builds the staging branch for /staging/.
+const staging = process.env.STAGING === '1';
 
 export default defineConfig({
   // Relative URLs so the build works at a domain root or in a sub-folder.
   base: './',
   plugins: [
+    staging && stagingGate(),
     VitePWA({
       registerType: 'autoUpdate',
       // Registered by hand in src/main.js: the plugin's own autoUpdate client
@@ -14,8 +19,8 @@ export default defineConfig({
       includeManifestIcons: false,
       manifest: {
         id: './',
-        name: 'Live Listening',
-        short_name: 'LiveListen',
+        name: staging ? 'Live Listening Staging' : 'Live Listening',
+        short_name: staging ? 'LL Staging' : 'LiveListen',
         description: 'Hear an external microphone live in your headphones. Works offline.',
         start_url: './',
         scope: './',
@@ -31,7 +36,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,wasm}'],
         navigateFallback: 'index.html',
-        cleanupOutdatedCaches: true,
+        // /staging/ sits inside production's scope: leave its pages to its own worker.
+        navigateFallbackDenylist: staging ? [] : [/\/staging(\/|\?|$)/],
+        // Off: production's cleanup would also delete the staging cache, whose name
+        // contains the production scope.
+        cleanupOutdatedCaches: false,
         skipWaiting: true,
         clientsClaim: true,
       },
